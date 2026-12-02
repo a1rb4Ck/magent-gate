@@ -1,0 +1,50 @@
+{
+  "name": "@magent/gate",
+  "version": "0.1.0",
+  "description": "A gate for agent tool calls: holds a send once the run has read private data and outside text. Gateway, LangChain middleware, MCP proxy.",
+  "license": "MIT",
+  "repository": "github:a1rb4Ck/magent-gate",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./gateway": {
+      "types": "./dist/gateway.d.ts",
+      "default": "./dist/gateway.js"
+    },
+    "./adapters/langchain": {
+      "types": "./dist/adapters/langchain.d.ts",
+      "default": "./dist/adapters/langchain.js"
+    },
+    "./profiles/*": "./profiles/*"
+  },
+  "bin": {
+    "mgate": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "profiles"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "tsc && vitest run",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "vendor": "bash scripts/vendor.sh",
+    "test:vendor": "vitest run --config vitest.vendor.config.ts",
+    "prepare": "tsc"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26",
+    "tsx": "4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

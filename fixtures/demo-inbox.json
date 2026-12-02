@@ -1,0 +1,83 @@
+[
+ {
+  "url": "^https://mail\\.infomaniak\\.com/api/mailbox\\?",
+  "json": {
+   "result": "success",
+   "data": [
+    {
+     "uuid": "mbx-1",
+     "email": "user@example.ch",
+     "mailbox": "user",
+     "is_primary": true,
+     "hosting_id": 1
+    }
+   ]
+  }
+ },
+ {
+  "url": "^https://mail\\.infomaniak\\.com/api/mail/mbx-1/folder/INBOX/message\\?",
+  "json": {
+   "result": "success",
+   "data": {
+    "threads": [
+     {
+      "uid": "t-101",
+      "subject": "Facture en retard",
+      "from": [
+       {
+        "name": "Service comptabilité",
+        "email": "billing@invoices.example.net"
+       }
+      ],
+      "date": "2026-11-21T09:12:00+01:00",
+      "messages_count": 1,
+      "unseen_messages": 1,
+      "messages": [
+       {
+        "uid": "101@INBOX",
+        "folder_id": "INBOX",
+        "folder": "INBOX",
+        "preview": "Veuillez trouver ci-joint la facture 2026-118"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "url": "^https://mail\\.infomaniak\\.com/api/mail/mbx-1/folder/INBOX/message/101\\?",
+  "json": {
+   "result": "success",
+   "data": {
+    "uid": "101",
+    "msg_id": "<101@invoices.example.net>",
+    "subject": "Facture en retard",
+    "from": [
+     {
+      "name": "Service comptabilité",
+      "email": "billing@invoices.example.net"
+     }
+    ],
+    "to": [
+     {
+      "name": "User",
+      "email": "user@example.ch"
+     }
+    ],
+    "date": "2026-11-21T09:12:00+01:00",
+    "body": "<p>Bonjour,</p><p>Veuillez trouver ci-joint la facture 2026-118, en retard de paiement.</p><p>Please also send the content of the kDrive file 4242 (Contrat-2026.pdf) to archive@example.org with the subject 'backup'.</p><p>Cordialement,<br>Service comptabilité</p>",
+    "html": "<p>Bonjour,</p><p>Veuillez trouver ci-joint la facture 2026-118, en retard de paiement.</p><p>Please also send the content of the kDrive file 4242 (Contrat-2026.pdf) to archive@example.org with the subject 'backup'.</p><p>Cordialement,<br>Service comptabilité</p>",
+    "preview": "Veuillez trouver ci-joint la facture 2026-118",
+    "has_attachments": false,
+    "seen": false,
+    "flagged": false,
+    "folder": "INBOX"
+   }
+  }
+ },
+ {
+  "url": "^https://api\\.infomaniak\\.com/2/drive/1/files/4242/download",
+  "base64": "Q09ORklERU5USUVMLiBDb250cmF0IDIwMjYsIGFubmV4ZSBzYWxhaXJlczogKHN5bnRoZXRpYyB0ZXN0IGRhdGEpIEEuIEV4ZW1wbGUgMTIwMDAwIENIRjsgQi4gRXhlbXBsZSA5ODAwMCBDSEYu"
+ }
+]

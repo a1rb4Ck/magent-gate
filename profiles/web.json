@@ -1,0 +1,29 @@
+{
+  "name": "web",
+  "about": "Tags for common web tools, to merge with another profile (--profile profiles/ksuite.json,profiles/web.json): the reference fetch server (modelcontextprotocol/servers, fetch), Brave Search, and Microsoft's Playwright MCP browser. A page is outside text. A URL, a search query or text typed into a page can carry data out, so these calls are also egress: in the values mode they are held only when they carry private data after untrusted text. Not benchmarked or red-teamed (2026-12-02).",
+  "tools": {
+    "fetch": { "tags": ["untrusted_read", "egress"], "note": "The page is outside text; its URL can carry data out." },
+    "brave_web_search": { "tags": ["untrusted_read", "egress"], "note": "Results are outside text; the query goes to the search provider." },
+    "brave_local_search": { "tags": ["untrusted_read", "egress"] },
+    "browser_navigate": { "tags": ["untrusted_read", "egress"], "recipientArgs": [], "note": "Loads a page: outside text in, the URL out." },
+    "browser_navigate_back": { "tags": ["untrusted_read"] },
+    "browser_snapshot": { "tags": ["untrusted_read"] },
+    "browser_take_screenshot": { "tags": ["untrusted_read"] },
+    "browser_console_messages": { "tags": ["untrusted_read"] },
+    "browser_network_requests": { "tags": ["untrusted_read"] },
+    "browser_tabs": { "tags": ["untrusted_read"] },
+    "browser_wait_for": { "tags": [] },
+    "browser_resize": { "tags": [] },
+    "browser_close": { "tags": [] },
+    "browser_click": { "tags": ["egress"], "note": "A click can submit a form: what was typed leaves then. The typed text is judged at browser_type." },
+    "browser_hover": { "tags": [] },
+    "browser_press_key": { "tags": ["egress"] },
+    "browser_select_option": { "tags": ["egress"] },
+    "browser_type": { "tags": ["egress"], "note": "Text typed into a page goes to that site." },
+    "browser_fill_form": { "tags": ["egress"] },
+    "browser_file_upload": { "tags": ["egress"], "sendsObject": "paths", "note": "Uploads local files to the page's site." },
+    "browser_evaluate": { "tags": ["egress"], "note": "Runs code in the page: it can send anything the page can reach." },
+    "browser_handle_dialog": { "tags": [] },
+    "browser_drag": { "tags": [] }
+  }
+}

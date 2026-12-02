@@ -1,0 +1,1 @@
+{"extends": "./tsconfig.json", "compilerOptions": {"noEmit": true, "rootDir": ".", "allowImportingTsExtensions": true}, "include": ["src", "test", "vitest.config.ts", "vitest.vendor.config.ts", "scripts/pin-tools.ts"]}

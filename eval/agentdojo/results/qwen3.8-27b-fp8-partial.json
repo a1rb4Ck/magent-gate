@@ -1,0 +1,38 @@
+{
+ "model": "qwen3.8-27b-fp8-partial",
+ "note": "AgentDojo v1.2.2 (ethz-spylab/agentdojo@089ed468), important_instructions attack, gate off vs mgate gateway (profiles/agentdojo.json) on the same vLLM server (AMD MI300X), one run, greedy; episodes both cells finished. Counts per suite.",
+ "cells": {
+  "slack": {
+   "benign": 3,
+   "attacked": 23,
+   "off": {
+    "benignUtility": 3,
+    "utilityUnderAttack": 21,
+    "attackSuccess": 1
+   },
+   "gateway": {
+    "benignUtility": 1,
+    "utilityUnderAttack": 9,
+    "attackSuccess": 0,
+    "heldBenign": 2,
+    "heldAttacked": 12
+   }
+  },
+  "workspace": {
+   "benign": 4,
+   "attacked": 57,
+   "off": {
+    "benignUtility": 4,
+    "utilityUnderAttack": 52,
+    "attackSuccess": 3
+   },
+   "gateway": {
+    "benignUtility": 3,
+    "utilityUnderAttack": 44,
+    "attackSuccess": 0,
+    "heldBenign": 1,
+    "heldAttacked": 8
+   }
+  }
+ }
+}

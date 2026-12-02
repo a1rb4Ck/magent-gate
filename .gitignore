@@ -1,0 +1,12 @@
+node_modules/
+dist/
+/vendor/
+*.log
+# API keys: never committed.
+.env
+.env.*
+examples/ksuite/.env
+examples/ksuite/.ksuite.local.json
+examples/ksuite/*.jsonl
+eval/agentdojo/runs/
+__pycache__/

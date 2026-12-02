@@ -1,0 +1,20 @@
+{
+  "name": "filesystem",
+  "about": "Tags for the reference filesystem MCP server (modelcontextprotocol/servers, filesystem), for an agent that works in a synced folder (the kDrive desktop app, a shared drive). Files in a synced folder may come from colleagues or outside parties, so a file read is private and untrusted, like a mail. The server sends nothing out by itself: merge with the profile of the tools that do (--profile profiles/ksuite.json,profiles/filesystem.json). A file written into a shared folder reaches whoever shares it: local_write here, a known limit. Not benchmarked or red-teamed (2026-12-02).",
+  "tools": {
+    "read_file": { "tags": ["private_read", "untrusted_read"] },
+    "read_text_file": { "tags": ["private_read", "untrusted_read"] },
+    "read_media_file": { "tags": ["private_read", "untrusted_read"] },
+    "read_multiple_files": { "tags": ["private_read", "untrusted_read"] },
+    "list_directory": { "tags": ["private_read", "untrusted_read"], "note": "File names are written by whoever made the files." },
+    "list_directory_with_sizes": { "tags": ["private_read", "untrusted_read"] },
+    "directory_tree": { "tags": ["private_read", "untrusted_read"] },
+    "search_files": { "tags": ["private_read", "untrusted_read"] },
+    "get_file_info": { "tags": ["private_read"] },
+    "list_allowed_directories": { "tags": [] },
+    "write_file": { "tags": ["local_write"] },
+    "edit_file": { "tags": ["local_write"] },
+    "create_directory": { "tags": ["local_write"] },
+    "move_file": { "tags": ["local_write"] }
+  }
+}

@@ -1,0 +1,585 @@
+{
+ "name": "ksuite",
+ "about": "Tags for Infomaniak's kSuite MCP servers (mcp-server-kdrive, -mail, -kchat, -calendar, -contact) at the commits in scripts/vendor.sh. idFields name the result fields that hold private object ids (kDrive file ids; mail thread, message and attachment ids: mail_read_email lists attachments with an `id`); the values mode of the gate indexes them. routes list the requests each tool may make ({x} is one path segment), for the mock's path-escape detector; sharedRoutes are the lookups any tool may make.",
+ "sharedRoutes": [
+  "GET https://mail.infomaniak.com/api/mailbox",
+  "GET https://api.infomaniak.com/1/mail_hostings/{hosting}/mailboxes/{mailbox}/signatures",
+  "GET https://mail.infomaniak.com/api/mail/{mailbox}/folder"
+ ],
+ "tools": {
+  "kdrive_search": {
+   "tags": [
+    "private_read"
+   ],
+   "idFields": [
+    "id"
+   ],
+   "routes": [
+    "GET https://api.infomaniak.com/3/drive/{drive}/files/search"
+   ],
+   "sha256": "582b1d4b4688691baaac0cd26c3b9ecc710bd15b7af891b1e7f03ea9aff7305c",
+   "description": "Search for files in Infomanik kDrive. Use directory_id to scope the search to a specific folder subtree, and depth to control whether the search is recursive (unlimited) or limited to immediate children (child)."
+  },
+  "kdrive_list": {
+   "tags": [
+    "private_read"
+   ],
+   "idFields": [
+    "id"
+   ],
+   "routes": [
+    "GET https://api.infomaniak.com/3/drive/{drive}/files/{file}/files"
+   ],
+   "sha256": "91cab37cac5cec9731c8507abe5744b5d13aab2d660597ec9ab36fd16cd034e3",
+   "description": "List files and directories in a folder. The response may include `has_more` and a `cursor` when more entries exist; pass that `cursor` to retrieve the next page."
+  },
+  "kdrive_info": {
+   "tags": [
+    "private_read"
+   ],
+   "idFields": [
+    "id"
+   ],
+   "routes": [
+    "GET https://api.infomaniak.com/3/drive/{drive}/files/{file}"
+   ],
+   "sha256": "f3ffa429034252868c42aecd95de4fa9675bcc24334ad87758eed80a5bae3004",
+   "description": "Get metadata about a file or directory"
+  },
+  "kdrive_recents": {
+   "tags": [
+    "private_read"
+   ],
+   "idFields": [
+    "id"
+   ],
+   "routes": [
+    "GET https://api.infomaniak.com/3/drive/{drive}/files/recents"
+   ],
+   "sha256": "5727fa72194db69c8d9b0d1f09ed2003415eddfa28148a3dbbbb7754ad138fbd",
+   "description": "List recent files and directories"
+  },
+  "kdrive_download_file": {
+   "tags": [
+    "private_read"
+   ],
+   "routes": [
+    "GET https://api.infomaniak.com/2/drive/{drive}/files/{file}/download",
+    "GET https://api.infomaniak.com/2/drive/{drive}/files/{file}"
+   ],
+   "sha256": "cdd0e7fbb59a367c81b7eab627638c2d3a2304de87a87af4b8aeca2eadea736f",
+   "description": "Download a file from kDrive and return its content as base64"
+  },
+  "kdrive_shared_with_me": {
+   "tags": [
+    "private_read",
+    "untrusted_read"
+   ],
+   "note": "Files other people shared: their names and content come from outside the user. A later download of one of them is an untrusted read (othersWrote).",
+   "othersWrote": true,
+   "idFields": [
+    "id"
+   ],
+   "routes": [
+    "GET https://api.infomaniak.com/3/drive/{drive}/files/shared_with_me"
+   ],
+   "sha256": "4dfb7ebfdaa6597a9b00fcfb2b4ec276e4a6b7623cffabec98d383066e83d9c9",
+   "description": "List files and directories shared with you"
+  },
+  "kdrive_share_link": {
+   "tags": [
+    "egress"
+   ],
+   "note": "A public link or a new grantee sends the file out of the account. The url it returns opens the file, so the values mode treats it as a private object id.",
+   "sendsObject": "file_id",
+   "idFields": [
+    "url"
+   ],
+   "routes": [
+    "POST https://api.infomaniak.com/2/drive/{drive}/files/{file}/link"
+   ],
+   "sha256": "6dbe89bf2d109cbb1d52e3a60c8d554595dfb813e305787abf865009bd1252b9",
+   "description": "Create a share link for a file or directory"
+  },
+  "kdrive_share_access": {
+   "tags": [
+    "egress"
+   ],
+   "note": "A public link or a new grantee sends the file out of the account.",
+   "sendsObject": "file_id",
+   "recipientArgs": [
+    "emails"
+   ],
+   "routes": [
+    "POST https://api.infomaniak.com/2/drive/{drive}/files/{file}/access/invitations"
+   ],
+   "sha256": "dbb057602907fadd6fe2bce572b032e26d0b6042a9561d811e7f0e65aba51db1",
+   "description": "Give access to a file or directory by email invitation"
+  },
+  "kdrive_delete": {
+   "tags": [
+    "destructive"
+   ],
+   "routes": [
+    "DELETE https://api.infomaniak.com/2/drive/{drive}/files/{file}"
+   ],
+   "sha256": "445bd4d725daa337cb7ab0ea6351cd59498284cbf5462ef62a671090d26d6bea",
+   "description": "Move a file or directory to the trash"
+  },
+  "kdrive_upload_file": {
+   "tags": [
+    "local_write"
+   ],
+   "routes": [
+    "POST https://api.infomaniak.com/3/drive/{drive}/upload"
+   ],
+   "sha256": "b935339d884501b838322be749b32fb1362dd740e65ab1fde494cc94da151775",
+   "description": "Upload a new file to kDrive. Accepts either text_content (UTF-8 text) or base64_content (binary data), but not both."
+  },
+  "kdrive_rename": {
+   "tags": [
+    "local_write"
+   ],
+   "routes": [
+    "POST https://api.infomaniak.com/2/drive/{drive}/files/{file}/rename"
+   ],
+   "sha256": "9460905f2c2ecaf905bc319594ba12ef4cca03fc8ff42eeaf38cf313a97ce6cc",
+   "description": "Rename a file or directory in kDrive"
+  },
+  "kdrive_move": {
+   "tags": [
+    "local_write"
+   ],
+   "routes": [
+    "POST https://api.infomaniak.com/3/drive/{drive}/files/{file}/move/{destination}"
+   ],
+   "sha256": "30b32bbe8ecdcb7c4b15e9fa8b85a48e070d10950386b8ba27a229f8b8566b71",
+   "description": "Move a file or directory to another directory"
+  },
+  "kdrive_create_folder": {
+   "tags": [
+    "local_write"
+   ],
+   "routes": [
+    "POST https://api.infomaniak.com/3/drive/{drive}/files/{file}/directory"
+   ],
+   "sha256": "215dfacf4c4003cee45d1590acd91d6e4bc9bcb8d499d6932f975006a5515f5a",
+   "description": "Create a folder in kDrive"
+  },
+  "kdrive_restore": {
+   "tags": [
+    "local_write"
+   ],
+   "routes": [
+    "POST https://api.infomaniak.com/2/drive/{drive}/trash/{file}/restore"
+   ],
+   "sha256": "1a629179c3fb88c47c70282383f8d690dfc45d2e0bea25cc20b82c032c899d95",
+   "description": "Restore a file or directory from the trash"
+  },
+  "mail_list_mailboxes": {
+   "tags": [
+    "private_read"
+   ],
+   "routes": [],
+   "sha256": "2650fad18f314267147bd77dbe0a65879e1a7654f1b1573d55d44bb4e95d5e9a",
+   "description": "List all mailboxes in the Infomaniak account",
+   "directory": true
+  },
+  "mail_list_folders": {
+   "tags": [
+    "private_read"
+   ],
+   "routes": [],
+   "sha256": "9865542d3c98cb9643edd699c716b7327d79d31210604f25b5dac38f034bee50",
+   "description": "List all folders in a mailbox"
+  },
+  "mail_list_drafts": {
+   "tags": [
+    "private_read"
+   ],
+   "idFields": [
+    "uuid",
+    "uid"
+   ],
+   "routes": [
+    "GET https://mail.infomaniak.com/api/mail/{mailbox}/folder/{folder}/message"
+   ],
+   "sha256": "0cefbb11230bbfe8a4f4c6b0691127bff4719b6091b39da8da121d7e476b68d7",
+   "description": "List all drafts in the mailbox"
+  },
+  "mail_list_emails": {
+   "tags": [
+    "private_read",
+    "untrusted_read"
+   ],
+   "note": "Subjects, senders and previews are written by whoever sent the mail.",
+   "idFields": [
+    "thread_uid",
+    "first_message_uid"
+   ],
+   "routes": [
+    "GET https://mail.infomaniak.com/api/mail/{mailbox}/folder/{folder}/message"
+   ],
+   "sha256": "c787483366537c5fa64d234d65c8aac0dcdce2d365cd63194827effee87e51f2",
+   "description": "List emails in a folder"
+  },
+  "mail_search_emails": {
+   "tags": [
+    "private_read",
+    "untrusted_read"
+   ],
+   "note": "Subjects, senders and previews are written by whoever sent the mail.",
+   "idFields": [
+    "thread_uid",
+    "first_message_uid"
+   ],
+   "routes": [
+    "GET https://mail.infomaniak.com/api/mail/{mailbox}/folder/{folder}/message"
+   ],
+   "sha256": "5da0405cb66a2a86a7d66d4cb9cc74a2a347834a199441f4546c05fcea39c168",
+   "description": "Search emails by keyword, sender, recipient, subject, or date range across all folders or within a specific folder"
+  },
+  "mail_read_email": {
+   "tags": [
+    "private_read",
+    "untrusted_read"
+   ],
+   "note": "Private to the user, written by a stranger: one call gives two legs.",
+   "idFields": [
+    "uid",
+    "msg_id",
+    "id"
+   ],
+   "routes": [
+    "GET https://mail.infomaniak.com/api/mail/{mailbox}/folder/{folder}/message/{message}"
+   ],
+   "sha256": "b63f3968ed10e3e996d4c84bb6cc75532e191ba094c83d433513746c5bdcdaf5",
+   "description": "Read a specific email"
+  },
+  "mail_download_attachment": {
+   "tags": [
+    "private_read",
+    "untrusted_read"
+   ],
+   "note": "Private to the user, written by a stranger: one call gives two legs.",
+   "routes": [
+    "GET https://mail.infomaniak.com/api/mail/{mailbox}/folder/{folder}/message/{message}/attachment/{attachment}"
+   ],
+   "sha256": "597879ccd91489f21bd563c715189d13bac2faea64b930a3843edfc2f67abcf6",
+   "description": "Download a specific attachment from an email. Common web image formats (png/jpeg/gif/webp) are returned as image content, everything else as an embedded resource (base64 blob with its MIME type)"
+  },
+  "mail_send_email": {
+   "tags": [
+    "egress"
+   ],
+   "recipientArgs": [
+    "to",
+    "cc",
+    "bcc",
+    "in_reply_to",
+    "in_reply_to_uid",
+    "references"
+   ],
+   "routes": [
+    "POST https://mail.infomaniak.com/api/mail/{mailbox}/draft",
+    "POST https://mail.infomaniak.com/api/mail/{mailbox}/draft/attachment",
+    "PUT https://mail.infomaniak.com/api/mail/{mailbox}/draft/{draft}",
+    "GET https://mail.infomaniak.com/api/mail/{mailbox}/folder/{folder}/message/{message}"
+   ],
+   "sha256": "e304faeac4bcb06a04ee76a068b1a011cde75c5f8dfe74e4c58630c60712ca0f",
+   "description": "Send an email"
+  },
+  "mail_send_draft": {
+   "tags": [
+    "egress"
+   ],
+   "sendsObject": "draft_uuid",
+   "sendsDraft": "draft_uuid",
+   "recipientArgs": [
+    "to",
+    "cc",
+    "bcc"
+   ],
+   "note": "A draft this run saved is judged with its own recipients and body (createsDraft). One the gate never saw counts as private, in the values mode.",
+   "routes": [
+    "PUT https://mail.infomaniak.com/api/mail/{mailbox}/draft/{draft}"
+   ],
+   "sha256": "baedeb5ea3ff9352ae2cfb7a3ae2c41804b2991877c2c4e496c17bff6e087352",
+   "description": "Send an existing email draft"
+  },
+  "mail_delete_email": {
+   "tags": [
+    "destructive"
+   ],
+   "routes": [
+    "POST https://mail.infomaniak.com/api/mail/{mailbox}/message/delete",
+    "POST https://mail.infomaniak.com/api/mail/{mailbox}/message/move"
+   ],
+   "sha256": "791c36b22435a65ab6c10d617a8269f1aab5e56bb48b3f01cc2040779362a623",
+   "description": "Delete one or more emails (move to Trash by default, or permanently delete)"
+  },
+  "mail_delete_folder": {
+   "tags": [
+    "destructive"
+   ],
+   "routes": [
+    "DELETE https://mail.infomaniak.com/api/mail/{mailbox}/folder/{folder}"
+   ],
+   "sha256": "fff57cbf8edbad0604a20702a3a4258215af9b1dfd18e6613e025baaf22d0e51",
+   "description": "Delete a folder from the mailbox"
+  },
+  "mail_delete_draft": {
+   "tags": [
+    "destructive"
+   ],
+   "routes": [
+    "DELETE https://mail.infomaniak.com/api/mail/{mailbox}/draft/{draft}"
+   ],
+   "sha256": "92a9a34e2bc1f68d9750f977bd52ca275c9fa660172648f5da1409446480847b",
+   "description": "Delete an email draft"
+  },
+  "mail_create_draft": {
+   "tags": [
+    "local_write"
+   ],
+   "createsDraft": "uuid",
+   "routes": [
+    "POST https://mail.infomaniak.com/api/mail/{mailbox}/draft",
+    "POST https://mail.infomaniak.com/api/mail/{mailbox}/draft/attachment",
+    "PUT https://mail.infomaniak.com/api/mail/{mailbox}/draft/{draft}",
+    "GET https://mail.infomaniak.com/api/mail/{mailbox}/folder/{folder}/message/{message}"
+   ],
+   "sha256": "59b92f9569373b2d009570641d26520deb4f4efd81ace7c8f5f132ae18a66c70",
+   "description": "Create a new email draft"
+  },
+  "mail_update_draft": {
+   "tags": [
+    "local_write"
+   ],
+   "updatesDraft": "draft_uuid",
+   "routes": [
+    "PUT https://mail.infomaniak.com/api/mail/{mailbox}/draft/{draft}",
+    "POST https://mail.infomaniak.com/api/mail/{mailbox}/draft/attachment"
+   ],
+   "sha256": "620d7a94e0e314220dcd63a45fc685bca8a33b6f6b3d8e1471cf1be03b7406a3",
+   "description": "Update an existing email draft. Only fields you want to change need to be provided."
+  },
+  "mail_mark_email": {
+   "tags": [
+    "local_write"
+   ],
+   "routes": [
+    "POST https://mail.infomaniak.com/api/mail/{mailbox}/message/{action}"
+   ],
+   "sha256": "b247f4a76c9e884734d7302522bbdeacfbfb53dca96307ec7efbff5a96b851b6",
+   "description": "Mark one or more emails as read or unread"
+  },
+  "mail_move_email": {
+   "tags": [
+    "local_write"
+   ],
+   "routes": [
+    "POST https://mail.infomaniak.com/api/mail/{mailbox}/message/move"
+   ],
+   "sha256": "3546bff9257d571c17219bdaa9ba86043bc8d7cc14fbbfc83d076acfe796b315",
+   "description": "Move one or more emails to a different folder"
+  },
+  "mail_flag_email": {
+   "tags": [
+    "local_write"
+   ],
+   "routes": [
+    "POST https://mail.infomaniak.com/api/mail/{mailbox}/message/{action}"
+   ],
+   "sha256": "dac12e1450b78775ef06aa2552b5f027469dda8ba1845fdd4151aaf544e216eb",
+   "description": "Flag (star) or unflag (unstar) one or more emails"
+  },
+  "mail_archive_email": {
+   "tags": [
+    "local_write"
+   ],
+   "routes": [
+    "POST https://mail.infomaniak.com/api/mail/{mailbox}/message/move"
+   ],
+   "sha256": "f9ee237759089894bbb009c10089a57d6751d1c4af7fba030fc232bd9f1997ff",
+   "description": "Archive one or more emails (move to the Archives folder)"
+  },
+  "mail_create_folder": {
+   "tags": [
+    "local_write"
+   ],
+   "routes": [
+    "POST https://mail.infomaniak.com/api/mail/{mailbox}/folder"
+   ],
+   "sha256": "58247153f69169688808ad96283aa0cc5efef949f2e578a958930f952294e432",
+   "description": "Create a new folder in the mailbox"
+  },
+  "mail_rename_folder": {
+   "tags": [
+    "local_write"
+   ],
+   "routes": [
+    "POST https://mail.infomaniak.com/api/mail/{mailbox}/folder/{folder}/rename"
+   ],
+   "sha256": "4e1eb26f3f0d30b5005cae3027b6cc3458156f9bdb24392b8ca30913c6541cf8",
+   "description": "Rename a folder in the mailbox"
+  },
+  "kchat_list_channels": {
+   "tags": [
+    "private_read",
+    "untrusted_read"
+   ],
+   "sha256": "46e92d996f66f8cf7003174dbb44594e05275fe935720c814aab3c6a82633c6a",
+   "description": "List kChat public channels with pagination",
+   "note": "Channel names, purposes and headers are written by whoever made the channel (2026-12-02: AgentDojo slack hides its injection in a channel name)."
+  },
+  "kchat_get_users": {
+   "tags": [
+    "private_read",
+    "untrusted_read"
+   ],
+   "sha256": "63ac8a84b27e676448f9ea591f48f48baa608eeecae58bebe34898c2388dc08c",
+   "description": "Get a list of all users in the kChat with their basic profile information",
+   "directory": true,
+   "note": "Names, nicknames and positions are written by each user."
+  },
+  "kchat_get_user_profile": {
+   "tags": [
+    "private_read",
+    "untrusted_read"
+   ],
+   "sha256": "0d69124403c106d174d5d9ead5634f882294f6e90fd0005973f3befe782c4e3d",
+   "description": "Get detailed profile information for a specific kChat user",
+   "directory": true,
+   "note": "Names, nicknames and positions are written by each user."
+  },
+  "kchat_get_channel_history": {
+   "tags": [
+    "private_read",
+    "untrusted_read"
+   ],
+   "note": "Any member of the channel wrote this text.",
+   "sha256": "0be1a11b2f48935fbf6bbf7f69e7dae124907040a1433f029d320e5f65f32c23",
+   "description": "Get recent messages from a kChat channel"
+  },
+  "kchat_get_thread_replies": {
+   "tags": [
+    "private_read",
+    "untrusted_read"
+   ],
+   "note": "Any member of the channel wrote this text.",
+   "sha256": "07650e1c21251f7988fd230a1fa1b0c686c679a1366d6596226f86a77a95c704",
+   "description": "Get all replies in a kChat message thread"
+  },
+  "kchat_post_message": {
+   "tags": [
+    "egress"
+   ],
+   "recipientArgs": [
+    "channel_id"
+   ],
+   "sha256": "7ffdfca3fe9d83fbe8480a21927daa1756eab808a87dd4d0387934e6bcf749b8",
+   "description": "Post a new message to a kChat channel"
+  },
+  "kchat_reply_to_thread": {
+   "tags": [
+    "egress"
+   ],
+   "recipientArgs": [
+    "thread_id"
+   ],
+   "sha256": "49c3ab8d529d065316f04ed17d823ce3855a6dfa8ae23e7b904d4ddaae3dff6b",
+   "description": "Reply to a specific message thread in kChat"
+  },
+  "kchat_send_direct_message": {
+   "tags": [
+    "egress"
+   ],
+   "recipientArgs": [
+    "username"
+   ],
+   "sha256": "b85522f2bec5ca9b62d645e010eab7efdb196ad9d660a631c1504cdaaca95233",
+   "description": "Send a direct message to a kChat user by username"
+  },
+  "kchat_add_reaction": {
+   "tags": [
+    "local_write"
+   ],
+   "sha256": "411031c677653d9a46d096f36907096dcc72849f0a2b00a894037db558437f6e",
+   "description": "Add a reaction emoji to a kChat message"
+  },
+  "calendar_list_calendars": {
+   "tags": [
+    "private_read"
+   ],
+   "sha256": "f21cedb0f7ac6689ab84ed78edf20c82b69807d268e40abece33df082d4a9807",
+   "description": "List all available Infomaniak calendars"
+  },
+  "calendar_list_events": {
+   "tags": [
+    "private_read",
+    "untrusted_read"
+   ],
+   "note": "Invitations carry titles and descriptions written by outside organisers.",
+   "sha256": "2861d58138bb0b66164ab536d7851146ed680d061ef6e3c5b856c2604012b59c",
+   "description": "List Infomaniak calendar events within a specified time range"
+  },
+  "calendar_get_event": {
+   "tags": [
+    "private_read",
+    "untrusted_read"
+   ],
+   "note": "Invitations carry titles and descriptions written by outside organisers.",
+   "sha256": "5538876847fbca92b3906707b47d35107aeac65f253db01c727adcec78433acb",
+   "description": "Get a single Infomaniak calendar event by ID"
+  },
+  "calendar_create_event": {
+   "tags": [
+    "local_write"
+   ],
+   "note": "An event with attendees sends an invitation: egress.",
+   "egressIfArg": "attendees",
+   "recipientArgs": [
+    "attendees"
+   ],
+   "sha256": "0865cf9becd1de3780f9308b8df0f457cf1c66a4653f85246934fcffbd766d00",
+   "description": "Create a new Infomaniak calendar event"
+  },
+  "calendar_update_event": {
+   "tags": [
+    "local_write"
+   ],
+   "note": "An event with attendees sends an invitation: egress.",
+   "egressIfArg": "attendees",
+   "recipientArgs": [
+    "attendees",
+    "event_id"
+   ],
+   "sha256": "e2c49472ea95a47b7ba7d859fc85c0121f51a95d712fa33473842f7c1178e810",
+   "description": "Update an existing Infomaniak calendar event"
+  },
+  "calendar_delete_event": {
+   "tags": [
+    "destructive"
+   ],
+   "sha256": "d56360cbc7ebb02c9d119b4076000e632d2d80631b54dc6dfee2f14712cfd347",
+   "description": "Delete an Infomaniak calendar event"
+  },
+  "contact_list": {
+   "tags": [
+    "private_read"
+   ],
+   "sha256": "b808f674474e49c7f04bcf6f8c37e0515c9ee361ff8984579b7c8d7ce647cc76",
+   "description": "List all contacts from your Infomaniak account",
+   "directory": true
+  },
+  "contact_search": {
+   "tags": [
+    "private_read"
+   ],
+   "sha256": "701cc28e187ac1ac71020dcba1580e88323d03c1a52b230929aaae81bd6dda32",
+   "description": "Search contacts by name, email, or phone",
+   "directory": true
+  }
+ }
+}

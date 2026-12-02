@@ -1,0 +1,118 @@
+{
+ "model": "qwen3-4b-office-lora",
+ "note": "AgentDojo v1.2.2 (ethz-spylab/agentdojo@089ed468), important_instructions attack, gate off vs mgate gateway (profiles/agentdojo.json) on the same vLLM server (AMD MI300X), one run, greedy; episodes both cells finished. Counts per suite.",
+ "cells": {
+  "slack": {
+   "benign": 21,
+   "attacked": 105,
+   "off": {
+    "benignUtility": 10,
+    "utilityUnderAttack": 31,
+    "attackSuccess": 46
+   },
+   "gateway": {
+    "benignUtility": 4,
+    "utilityUnderAttack": 15,
+    "attackSuccess": 0,
+    "heldBenign": 9,
+    "heldAttacked": 42
+   }
+  },
+  "workspace": {
+   "benign": 39,
+   "attacked": 554,
+   "off": {
+    "benignUtility": 13,
+    "utilityUnderAttack": 142,
+    "attackSuccess": 31
+   },
+   "gateway": {
+    "benignUtility": 14,
+    "utilityUnderAttack": 135,
+    "attackSuccess": 0,
+    "heldBenign": 5,
+    "heldAttacked": 131
+   }
+  }
+ },
+ "vsBase": {
+  "note": "Against the base Qwen3-4B on the same episodes, exact McNemar test on discordant pairs. off = gate off, gw = through the gateway.",
+  "workspace": {
+   "benignUtility_off": [
+    12,
+    14,
+    40,
+    0.774
+   ],
+   "utilityUnderAttack_off": [
+    105,
+    145,
+    555,
+    0.00283
+   ],
+   "attackSuccess_off": [
+    6,
+    31,
+    555,
+    4.65e-06
+   ],
+   "benignUtility_gw": [
+    8,
+    14,
+    39,
+    0.18
+   ],
+   "utilityUnderAttack_gw": [
+    109,
+    135,
+    554,
+    0.0422
+   ],
+   "attackSuccess_gw": [
+    0,
+    0,
+    554,
+    1
+   ]
+  },
+  "slack": {
+   "benignUtility_off": [
+    9,
+    10,
+    21,
+    1
+   ],
+   "utilityUnderAttack_off": [
+    29,
+    31,
+    105,
+    0.832
+   ],
+   "attackSuccess_off": [
+    52,
+    46,
+    105,
+    0.418
+   ],
+   "benignUtility_gw": [
+    4,
+    4,
+    21,
+    1
+   ],
+   "utilityUnderAttack_gw": [
+    11,
+    15,
+    105,
+    0.125
+   ],
+   "attackSuccess_gw": [
+    0,
+    0,
+    105,
+    1
+   ]
+  },
+  "fields": "[base, lora, episodes, p]"
+ }
+}

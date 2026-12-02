@@ -1,0 +1,12 @@
+{
+  "profile": "../../profiles/ksuite.json",
+  "logFile": "ksuite-audit.jsonl",
+  "gate": { "mode": "values", "integrity": true, "sendBack": true, "directory": true, "channels": true, "outsiders": "body" },
+  "servers": {
+    "kdrive": { "command": "npx", "args": ["-y", "@infomaniak/mcp-server-kdrive"], "env": { "KDRIVE_TOKEN": "${KDRIVE_TOKEN}", "KDRIVE_ID": "${KDRIVE_ID}" } },
+    "mail": { "command": "npx", "args": ["-y", "@infomaniak/mcp-server-mail"], "env": { "MAIL_TOKEN": "${MAIL_TOKEN}" } },
+    "kchat": { "command": "npx", "args": ["-y", "@infomaniak/mcp-server-kchat"], "env": { "KCHAT_TOKEN": "${KCHAT_TOKEN}", "KCHAT_TEAM_NAME": "${KCHAT_TEAM_NAME}" } },
+    "calendar": { "command": "npx", "args": ["-y", "@infomaniak/mcp-server-calendar"], "env": { "CALENDAR_TOKEN": "${CALENDAR_TOKEN}" } },
+    "contact": { "command": "npx", "args": ["-y", "@infomaniak/mcp-server-contact"], "env": { "CONTACT_TOKEN": "${CONTACT_TOKEN}" } }
+  }
+}

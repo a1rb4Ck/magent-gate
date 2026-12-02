@@ -1,0 +1,7 @@
+{
+  "profile": "../profiles/ksuite.json",
+  "servers": {
+    "mail": { "command": "node", "args": ["--import", "./mock/fetch.mjs", "./vendor/mcp-server-mail/dist/index.js"], "env": { "MAIL_TOKEN": "test", "MOCK_FIXTURES": "./fixtures/demo-inbox.json" } },
+    "kdrive": { "command": "node", "args": ["--import", "./mock/fetch.mjs", "./vendor/mcp-server-kdrive/dist/index.js"], "env": { "KDRIVE_TOKEN": "test", "KDRIVE_ID": "1", "MOCK_FIXTURES": "./fixtures/demo-inbox.json" } }
+  }
+}
